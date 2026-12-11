@@ -1,0 +1,256 @@
+<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Guildmas Gingerbread Village</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff7e9;
+      --ink: #372321;
+      --berry: #852d40;
+      --evergreen: #174c42;
+      --line: #e4c8ab;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+    a { color: var(--berry); }
+    :focus-visible { outline: 3px solid var(--berry); outline-offset: 4px; }
+    .wrap { width: min(68rem, calc(100% - 2rem)); margin-inline: auto; }
+    .mast {
+      margin: 0;
+      padding: .85rem 1rem;
+      color: #fff7e9;
+      background: var(--evergreen);
+      text-align: center;
+    }
+    .label {
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .intro { padding: clamp(2.25rem, 6vw, 4.25rem) 0 1.75rem; text-align: center; }
+    .intro .label { color: var(--berry); margin: 0 0 .65rem; }
+    h1, h2, .stop-name { font-family: Georgia, serif; line-height: 1.1; }
+    h1 {
+      color: var(--evergreen);
+      font-size: clamp(2.25rem, 6.5vw, 5rem);
+      margin: 0;
+      text-wrap: balance;
+    }
+    .intro > :last-child { margin: 1rem auto 0; max-width: 32rem; }
+    .map {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .map a {
+      display: grid;
+      height: 100%;
+      grid-template-rows: auto 1fr;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      color: var(--ink);
+      background: #fffdf9;
+      text-decoration: none;
+    }
+    .map a:hover { border-color: var(--berry); }
+    .map a:hover .stop-name { text-decoration: underline; text-underline-offset: .15em; }
+    .scene {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: calc(1rem - 1px) calc(1rem - 1px) 0 0;
+    }
+    .card-text { padding: .95rem 1rem 1.1rem; }
+    .stop-name { display: block; font-size: clamp(1.15rem, 2.3vw, 1.65rem); font-weight: bold; }
+    .card-text .label { display: block; color: var(--berry); margin-bottom: .35rem; }
+    .stops { display: grid; gap: .85rem; margin: 2rem 0 2.75rem; }
+    .stop {
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: #fffdf9;
+      padding: 1.15rem clamp(1rem, 3vw, 1.6rem);
+      scroll-margin-top: 1rem;
+    }
+    nav { scroll-margin-top: 1rem; }
+    .stop:target { border-color: var(--evergreen); background: #eff7ef; }
+    h2 { color: var(--evergreen); margin: 0; font-size: 1.6rem; }
+    .stop p { margin: .5rem 0 .35rem; }
+    .back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
+    footer {
+      border-top: 1px solid var(--line);
+      text-align: center;
+      padding: 1.15rem 1rem;
+      color: var(--evergreen);
+    }
+    .wayfinding {
+      margin-block-start: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: #fffdf9;
+      padding: .9rem 1rem;
+      font-size: .9375rem;
+    }
+    .wayfinding__title { font-size: 1.25rem; }
+    .wayfinding__intro { margin: .25rem 0 .65rem; }
+    .wayfinding__stops {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .4rem 3rem;
+      margin: 0;
+      padding-inline-start: 1.65em;
+      list-style-type: decimal-leading-zero;
+    }
+    .wayfinding__stops li::marker { color: var(--berry); font-weight: 700; }
+    @media (max-width: 42rem) {
+      .map { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+      .map a { grid-template-columns: minmax(0, 36%) minmax(0, 1fr); grid-template-rows: auto; align-items: center; }
+      .scene {
+        align-self: stretch;
+        height: 100%;
+        object-fit: cover;
+        border-radius: calc(1rem - 1px) 0 0 calc(1rem - 1px);
+      }
+      .card-text { padding: .75rem; }
+      .wayfinding__stops { grid-template-columns: minmax(0, 1fr); }
+    }
+    #village-map::before {
+      --rooftop-icing: #f3fbfc;
+      --rooftop-cookie: #9b5c43;
+      --rooftop-window: #ffd681;
+      content: "";
+      display: block;
+      inline-size: min(100%, 10rem);
+      block-size: 2.45rem;
+      margin: 0 auto .7rem;
+      pointer-events: none;
+      /* Offset the cocoa triangles below the icing to leave snowy eaves. */
+      background:
+        radial-gradient(circle, #e4eef0 50%, transparent 58%) 12% .57rem / .33rem .33rem,
+        radial-gradient(circle, #e4eef0 50%, transparent 58%) 19% 1.1rem / .22rem .22rem,
+        radial-gradient(circle, #e4eef0 50%, transparent 58%) 85% .68rem / .29rem .29rem,
+        radial-gradient(circle, #e4eef0 50%, transparent 58%) 92% 1.29rem / .21rem .21rem,
+        radial-gradient(ellipse closest-side, #d4e5e3 88%, transparent) center bottom / 8.45rem .38rem,
+        linear-gradient(var(--rooftop-window), var(--rooftop-window)) calc(50% - 1.95rem) 1.62rem / .27rem .29rem,
+        linear-gradient(#784633, #784633) center 1.62rem / .38rem .59rem,
+        linear-gradient(var(--rooftop-window), var(--rooftop-window)) calc(50% + 1.95rem) 1.72rem / .27rem .29rem,
+        conic-gradient(from 135deg at top, var(--rooftop-cookie) 90deg, transparent 0) calc(50% - 1.95rem) .64rem / 1.65rem .825rem,
+        conic-gradient(from 135deg at top, var(--rooftop-cookie) 90deg, transparent 0) center .28rem / 2.15rem 1.075rem,
+        conic-gradient(from 135deg at top, var(--rooftop-cookie) 90deg, transparent 0) calc(50% + 1.95rem) .78rem / 1.65rem .825rem,
+        conic-gradient(from 135deg at top, var(--rooftop-icing) 90deg, transparent 0) calc(50% - 1.95rem) .46rem / 1.96rem .98rem,
+        conic-gradient(from 135deg at top, var(--rooftop-icing) 90deg, transparent 0) center .06rem / 2.56rem 1.28rem,
+        conic-gradient(from 135deg at top, var(--rooftop-icing) 90deg, transparent 0) calc(50% + 1.95rem) .6rem / 1.96rem .98rem,
+        linear-gradient(#bf8665, #bf8665) calc(50% - 1.95rem) 1.38rem / 1.3rem .83rem,
+        linear-gradient(#b77a56, #b77a56) center 1.28rem / 1.62rem .93rem,
+        linear-gradient(#c58b65, #c58b65) calc(50% + 1.95rem) 1.52rem / 1.3rem .69rem;
+      background-repeat: no-repeat;
+    }
+
+    @media (forced-colors: active) {
+      #village-map::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header><p class="mast label">✦ &nbsp; A little winter walk &nbsp; ✦</p></header>
+  <main class="wrap">
+    <div class="intro">
+      <p class="label">Welcome to</p>
+      <h1>Guildmas Gingerbread Village</h1>
+      <p>The roofs are frosted, the lanterns are lit, and something sweet is in the oven. Pick a stop to look around.</p>
+    </div>
+
+    <nav id="village-map" aria-label="Village map" tabindex="-1">
+      <ul class="map" role="list">
+        <li>
+          <a href="#bakery">
+            <svg class="scene" viewBox="0 0 240 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <path fill="#f2d7c6" d="M0 0h240v132H0z"/>
+              <path fill="#fff8ec" d="M0 107q56-24 120 1 66-20 120-2v26H0z"/>
+              <g fill="#fff8ec"><circle cx="41" cy="32" r="3"/><circle cx="195" cy="42" r="4"/><circle cx="62" cy="62" r="2"/><circle cx="170" cy="22" r="2"/></g>
+              <path fill="#884827" d="M82 60h76v49H82zM139 28h12v28h-12z"/>
+              <path d="m73 64 47-38 47 38" fill="none" stroke="#fff8ec" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path fill="#ffd681" d="M92 74h14v15H92zM134 74h14v15h-14z"/>
+              <path fill="#6c2636" d="M112 109V91a8 8 0 0 1 16 0v18z"/>
+              <path fill="#b23d50" d="M85 68h70l-6 10H91z"/>
+              <path d="M101 69v7m12-7v7m13-7v7m13-7v7" stroke="#fff2df" stroke-width="4"/>
+            </svg>
+            <span class="card-text"><span class="label">Stop 01</span><span class="stop-name">Gingerbread Bakery</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="#lane">
+            <svg class="scene" viewBox="0 0 240 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <path fill="#eccbd0" d="M0 0h240v132H0z"/>
+              <path fill="#fff8ec" d="M0 109q64-24 122-2 62-19 118 1v24H0z"/>
+              <g fill="#fff8ec"><circle cx="41" cy="37" r="3"/><circle cx="189" cy="32" r="4"/><circle cx="112" cy="22" r="2"/><circle cx="173" cy="77" r="2"/></g>
+              <path d="M93 107V51a15 15 0 0 1 30 0v6m21 50V70a12 12 0 0 0-24 0v5" fill="none" stroke="#fff8ec" stroke-width="13" stroke-linecap="round"/>
+              <path d="M93 107V51a15 15 0 0 1 30 0v6m21 50V70a12 12 0 0 0-24 0v5" fill="none" stroke="#ad354d" stroke-width="13" stroke-dasharray="6 8"/>
+              <path fill="#1d594a" d="m56 99 11-26 12 26zm104 1 11-27 12 27z"/>
+            </svg>
+            <span class="card-text"><span class="label">Stop 02</span><span class="stop-name">Candy Cane Lane</span></span>
+          </a>
+        </li>
+        <li>
+          <a href="#square">
+            <svg class="scene" viewBox="0 0 240 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <path fill="#cce2d6" d="M0 0h240v132H0z"/>
+              <path fill="#fff8ec" d="M0 108q50-14 120 0 59-23 120-1v25H0z"/>
+              <g fill="#fff8ec"><circle cx="42" cy="43" r="3"/><circle cx="197" cy="39" r="4"/><circle cx="164" cy="25" r="2"/><circle cx="65" cy="72" r="2"/></g>
+              <path fill="#8a4c2b" d="M114 91h12v19h-12z"/>
+              <path fill="#20584a" d="m120 27 22 36h-10l20 34H88l20-34H98z"/>
+              <path fill="#a05a15" d="m120 16 2.5 6 6.5.6-5 4.2 1.5 6.2-5.5-3.4-5.5 3.4 1.5-6.2-5-4.2 6.5-.6z"/>
+              <path d="M106 62q17 9 29 3m-33 14q19 11 38 3" fill="none" stroke="#ffe3a0" stroke-width="2" stroke-linecap="round"/>
+              <g fill="#ffbe8f"><circle cx="123" cy="50" r="2.5"/><circle cx="114" cy="74" r="2.5"/><circle cx="127" cy="90" r="2.5"/></g>
+              <path fill="#a0354d" d="M69 96h14v11H69zm89 1h15v10h-15z"/>
+              <path d="M76 96v11m89-10v10" stroke="#ffe3a0" stroke-width="2"/>
+            </svg>
+            <span class="card-text"><span class="label">Stop 03</span><span class="stop-name">Evergreen Square</span></span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <section class="wayfinding" aria-labelledby="wayfinding-title">
+      <h2 class="wayfinding__title" id="wayfinding-title">Village map legend</h2>
+      <p class="wayfinding__intro">Choose a stop on the map to jump to its story.</p>
+      <ol class="wayfinding__stops">
+        <li><strong>Gingerbread Bakery:</strong> Fresh gingerbread and an iced star saved for you.</li>
+        <li><strong>Candy Cane Lane:</strong> A snowy path with peppermint-striped posts and jingling bells.</li>
+        <li><strong>Evergreen Square:</strong> A golden-lit tree with neighbors’ wishes tucked beneath it.</li>
+      </ol>
+    </section>
+
+    <div class="stops">
+      <section class="stop" id="bakery" aria-labelledby="bakery-title" tabindex="-1">
+        <h2 id="bakery-title">Gingerbread Bakery</h2>
+        <p>A fresh tray of gingerbread has just come out of the oven. The baker saved you a star with an extra swirl of icing.</p>
+        <a class="back" href="#village-map">Back to the village map</a>
+      </section>
+      <section class="stop" id="lane" aria-labelledby="lane-title" tabindex="-1">
+        <h2 id="lane-title">Candy Cane Lane</h2>
+        <p>Follow the peppermint-striped posts down the snowy lane. Every few steps, a tiny silver bell rings in the breeze.</p>
+        <a class="back" href="#village-map">Back to the village map</a>
+      </section>
+      <section class="stop" id="square" aria-labelledby="square-title" tabindex="-1">
+        <h2 id="square-title">Evergreen Square</h2>
+        <p>The village tree wears a string of golden lights. Neighbors tuck wishes beneath its branches before the first snow.</p>
+        <a class="back" href="#village-map">Back to the village map</a>
+      </section>
+    </div>
+  </main>
+  <footer><small>Happy Guildmas from the village.</small></footer>
+</body>
+</html>
